@@ -1,0 +1,19 @@
+# macOS
+.DS_Store
+
+# IDEs
+.idea/
+.vscode/
+*.iml
+
+# Java
+.gradle/
+build/
+
+# Node
+node_modules/
+dist/
+.angular/
+
+# Local secrets
+.env
