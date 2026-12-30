@@ -27,4 +27,9 @@ public class TestData {
         ReflectionTestUtils.setField(p, "version", version);
         return p;
     }
+
+    public static final String JSON = """
+            {"firstName": "Jane", "lastName": "Doe", "dateOfBirth": "1990-04-12", "gender": "FEMALE",
+             "phone": "0491 570 006", "address": "1 Example Street", "suburb": "Darwin City",
+             "state": "NT", "postcode": "0800", "version": 0}""";
 }
