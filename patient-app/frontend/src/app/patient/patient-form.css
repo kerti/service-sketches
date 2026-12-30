@@ -1,0 +1,10 @@
+mat-dialog-content {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 12px 16px;
+}
+
+.error {
+  margin: 0 24px;
+  color: var(--mat-sys-error);
+}

@@ -1,0 +1,69 @@
+<h2 mat-dialog-title>{{ patient ? 'Edit patient ' + patient.pid : 'New patient' }}</h2>
+<form [formGroup]="form" (ngSubmit)="save()">
+  <mat-dialog-content>
+    <mat-form-field>
+      <mat-label>First name</mat-label>
+      <input matInput formControlName="firstName" />
+      <mat-error>Enter a first name (max 100)</mat-error>
+    </mat-form-field>
+    <mat-form-field>
+      <mat-label>Last name</mat-label>
+      <input matInput formControlName="lastName" />
+      <mat-error>Enter a last name (max 100)</mat-error>
+    </mat-form-field>
+    <mat-form-field>
+      <mat-label>Date of birth</mat-label>
+      <input matInput formControlName="dateOfBirth" type="date" [max]="today" />
+      <mat-error>Enter a date that is not in the future</mat-error>
+    </mat-form-field>
+    <mat-form-field>
+      <mat-label>Gender</mat-label>
+      <select matNativeControl formControlName="gender">
+        <option value=""></option>
+        @for (code of genderCodes; track code) {
+          <option [value]="code">{{ genders[code] }}</option>
+        }
+      </select>
+      <mat-error>Choose an option</mat-error>
+    </mat-form-field>
+    <mat-form-field>
+      <mat-label>Phone</mat-label>
+      <input matInput formControlName="phone" type="tel" />
+      <mat-error>Enter a number like 0491 570 006</mat-error>
+    </mat-form-field>
+    <mat-form-field>
+      <mat-label>Address</mat-label>
+      <input matInput formControlName="address" />
+      <mat-error>Enter an address (max 200)</mat-error>
+    </mat-form-field>
+    <mat-form-field>
+      <mat-label>Suburb</mat-label>
+      <input matInput formControlName="suburb" />
+      <mat-error>Enter a suburb (max 100)</mat-error>
+    </mat-form-field>
+    <mat-form-field>
+      <mat-label>State</mat-label>
+      <select matNativeControl formControlName="state">
+        <option value=""></option>
+        @for (state of states; track state) {
+          <option [value]="state">{{ state }}</option>
+        }
+      </select>
+      <mat-error>Choose a state</mat-error>
+    </mat-form-field>
+    <mat-form-field>
+      <mat-label>Postcode</mat-label>
+      <input matInput formControlName="postcode" inputmode="numeric" maxlength="4" />
+      <mat-error>Enter 4 digits</mat-error>
+    </mat-form-field>
+  </mat-dialog-content>
+
+  @if (error()) {
+    <p class="error" role="alert">{{ error() }}</p>
+  }
+
+  <mat-dialog-actions align="end">
+    <button matButton type="button" mat-dialog-close>Cancel</button>
+    <button matButton="filled" type="submit" [disabled]="saving()">Save</button>
+  </mat-dialog-actions>
+</form>

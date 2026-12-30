@@ -1,0 +1,84 @@
+<main>
+  <header>
+    <h1>Patients</h1>
+    <button matButton="filled" (click)="create()">New patient</button>
+  </header>
+
+  <form class="search" (submit)="$event.preventDefault(); search(searchInput.value)">
+    <mat-form-field>
+      <mat-label>PID or name</mat-label>
+      <input matInput type="search" #searchInput />
+    </mat-form-field>
+    <button matButton type="submit">Search</button>
+  </form>
+
+  @if (error()) {
+    <p class="error" role="alert">
+      {{ error() }}
+      <button matButton (click)="load()">Reload</button>
+    </p>
+  }
+
+  @if (result(); as result) {
+    <div class="table">
+      <table>
+        <thead>
+          <tr>
+            <th>PID</th>
+            <th>Name</th>
+            <th>Date of birth</th>
+            <th>Gender</th>
+            <th>Phone</th>
+            <th>Address</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (patient of result.content; track patient.id) {
+            <tr>
+              <td>{{ patient.pid }}</td>
+              <td>{{ patient.lastName }}, {{ patient.firstName }}</td>
+              <td>{{ patient.dateOfBirth | date: 'dd/MM/yyyy' }}</td>
+              <td>{{ genders[patient.gender] }}</td>
+              <td>{{ patient.phone }}</td>
+              <td>
+                {{ patient.address }}, {{ patient.suburb }} {{ patient.state }}
+                {{ patient.postcode }}
+              </td>
+              <td class="actions">
+                <button
+                  matButton
+                  [attr.aria-label]="'Edit ' + patient.pid"
+                  (click)="edit(patient.id)"
+                >
+                  Edit
+                </button>
+                <button
+                  matButton
+                  [attr.aria-label]="'Delete ' + patient.pid"
+                  (click)="delete(patient)"
+                >
+                  Delete
+                </button>
+              </td>
+            </tr>
+          } @empty {
+            <tr>
+              <td colspan="7">No patients found.</td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+
+    <mat-paginator
+      hidePageSize
+      showFirstLastButtons
+      aria-label="Patient pages"
+      [length]="result.totalElements"
+      [pageIndex]="result.page"
+      [pageSize]="result.size"
+      (page)="goToPage($event.pageIndex)"
+    />
+  }
+</main>
