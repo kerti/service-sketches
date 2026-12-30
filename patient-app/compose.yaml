@@ -11,5 +11,24 @@ services:
       interval: 2s
       retries: 30
 
+  backend:
+    build: backend
+    environment:
+      DB_URL: jdbc:postgresql://db:5432/patients
+      SPRING_PROFILES_ACTIVE: demo # adds invented patients
+      TZ: Australia/Sydney # decides what "today" is for date of birth
+    depends_on:
+      db: { condition: service_healthy }
+    healthcheck:
+      test: ["CMD", "bash", "-c", "</dev/tcp/127.0.0.1/8080"]
+      interval: 2s
+      retries: 30
+
+  frontend:
+    build: frontend
+    ports: ["127.0.0.1:4200:80"]
+    depends_on:
+      backend: { condition: service_healthy }
+
 volumes:
   db:
