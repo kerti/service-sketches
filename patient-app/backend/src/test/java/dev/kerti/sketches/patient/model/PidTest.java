@@ -25,7 +25,7 @@ public class PidTest {
         for (int number = 0; number < 10_000; number++) {
             String pid = Pid.of(number);
 
-            // compare every PID with one planked position rotated through the entire PID string
+            // compare every PID with one blanked position rotated through the entire PID string
             // start at 1 to skip the "P"
             for (int position = 1; position < pid.length(); position++) {
                 String blanked = pid.substring(0, position) + "_" + pid.substring(position + 1);
