@@ -47,7 +47,7 @@ public class PatientService {
     }
 
     // make sure the requested sort field is actually sortable
-    void checkSortFields(@NonNull Sort sort) {
+    private void checkSortFields(@NonNull Sort sort) {
         for (Sort.Order order : sort) {
             if (!SORTABLE_FIELDS.contains(order.getProperty())) {
                 throw new InvalidInputException("Cannot sort by " + order.getProperty());
