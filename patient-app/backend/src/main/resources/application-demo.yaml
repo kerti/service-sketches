@@ -1,0 +1,4 @@
+# adds invented patients; use with the "demo" profile
+spring:
+  flyway:
+    locations: classpath:db/migration,classpath:db/demo

@@ -8,6 +8,9 @@ spring:
   jpa:
     open-in-view: false
     hibernate.ddl-auto: validate
+  flyway:
+    # the app must also start without the demo data
+    ignore-migration-patterns: ["*:future", "repeatable:missing"]
   data.web.pageable:
     default-page-size: 10
     max-page-size: 100
