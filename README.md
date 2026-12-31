@@ -5,4 +5,4 @@ Small backend designs, each with its reasoning, minimal implementation, and test
 | Project | What it is |
 |---|---|
 | [patient-app](patient-app) | Web application to manage patient records: Spring Boot, PostgreSQL, Angular |
-| [mpi-matching](mpi-matching) | Master Patient Index: data model for linking patient records from several hospitals (PostgreSQL) |
+| [mpi-matching](mpi-matching) | Master Patient Index: data model and matching algorithm for patient records from several hospitals (Java, PostgreSQL) |
